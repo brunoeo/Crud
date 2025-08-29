@@ -1,0 +1,28 @@
+services:
+  crudapi:
+    image: ${DOCKER_REGISTRY-}crudapi
+    build:
+      context: .
+      dockerfile: src/CrudApi/Dockerfile
+  
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    
+    volumes:
+      - ./docker/data/postgresql:/var/lib/postgresql/data
+    ports:
+      # host/container
+      - "5432:5432"
+
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD}
+    ports:
+      # host/container
+      - "8080:80"
+    depends_on:
+      - db
